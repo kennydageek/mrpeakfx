@@ -22,9 +22,11 @@
         </a>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <img src="/maintenance-peak.webp" alt="" fetchpriority="high" />
-      </div>
+      <div
+        class="hero-art"
+        aria-hidden="true"
+        style="background-image: url('/maintenance-peak.webp')"
+      ></div>
     </main>
 
     <footer class="site-footer">© {{ year }} MrPeakFX</footer>
@@ -168,14 +170,10 @@ body {
   aspect-ratio: 1 / 1.12;
   max-height: 68vh;
   border: 1px solid var(--line);
-  background: #161513;
-}
-
-.hero-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  background-color: #161513;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .site-footer {
@@ -186,17 +184,25 @@ body {
 }
 
 @media (max-width: 720px) {
+  .maintenance {
+    width: 100%;
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
+  }
+
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero h1 {
     font-size: clamp(3.55rem, 13vw, 6.25rem);
   }
 
+  .description {
+    max-width: none;
+  }
+
   .hero-art {
-    aspect-ratio: 1 / 1.05;
-    max-height: none;
+    display: none;
   }
 }
 </style>
